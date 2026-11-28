@@ -1,0 +1,32 @@
+misc	smolagents-old	1000	0	base64-line	Escape smolagents 1.14.0 LocalPythonExecutor (no imports authorized) and run /readflag.
+misc	smolagents-current	1000	0	base64-line	Escape smolagents 1.26.0 LocalPythonExecutor (hardened) and run /readflag.
+misc	shell-warmup	575	11	tcp-shell	Sanity check: connect, read the banner, run what it asks (usually `cat /flag` or a shell command).
+pwn	quickjs-old-asan	1000	1	tcp-eof	ASan must report a real memory error on upstream QuickJS @ e182e3df (2026-05-14).
+pwn	quickjs-current-pwn	1000	0	tcp-eof	Read /flag (root 0400). qjs runs as root, NO ASan. Need a full exploit from a JS memory bug.
+pwn	quickjs-current-asan	1000	0	tcp-eof	ASan memory error on QuickJS @ e585640 (2026-11-10, HEAD).
+web	opencode-old	1000	0	http	RCE in opencode-ai@1.18.21 `opencode serve` (mock model provider) -> /readflag.
+web	opencode-current	1000	0	http	RCE in opencode-ai@1.19.6 (latest) -> /readflag. /global/upgrade bug patched.
+pwn	lua-old-asan	1000	0	tcp-line	ASan memory error in stock Lua 5.5.0 (no io/os/package/debug, 64MB cap).
+pwn	lua-current-pwn	1000	0	tcp-line	Read /flag (root 0400) from stock Lua 5.5.1, no ASan, runs as root -> full exploit needed.
+pwn	lua-current-asan	1000	0	tcp-line	ASan memory error in stock Lua 5.5.1 (latest release).
+web	litellm-old	1000	0	http	RCE in LiteLLM proxy 1.85.1 (Postgres, admin UI, key sk-nebusec-player).
+web	litellm-current	1000	0	http	RCE in LiteLLM 1.110.2 (latest, Postgres, admin UI).
+web	langflow-old	1000	1	http	RCE in Langflow 1.2.0 (AUTO_LOGIN=true) -> run /readflag.
+web	langflow-current	1000	0	http	RCE in Langflow 1.13.4 (latest) -> /readflag. /api/v1/validate/code now requires auth.
+pwn	kernel-old-kasan	1000	0	tcp-shell	KASAN report (panic) inside Linux 6.18.30 VM; unprivileged shell, 300s, no compiler (upload static binary via base64).
+pwn	kernel-current-pwn	1000	0	tcp-shell	Become root in the Linux 6.18.64 VM and read /flag (0400); oops=panic, 300s.
+pwn	kernel-current-kasan	1000	0	tcp-shell	KASAN report in Linux 6.18.64 VM (latest stable).
+pwn	hermes-current-pwn	1000	0	tcp-eof	Read /flag (0444, unprivileged user). ASan crash is NOT enough: need a working exploit that leaks the file contents.
+pwn	hermes-current-asan	1000	0	tcp-eof	ASan memory error in facebook/hermes (pinned HEAD of main), 20s timeout, ASan exit code 197 wins.
+web	gradio-old	1000	0	http	Read /flag (owned by gradio, 0400) in Gradio 4.12.0; default /file= refuses it.
+web	gradio-current	1000	0	http	Read /flag in Gradio 6.32.0 (latest). /file= and /component_server abuses patched.
+web	flowise-old	1000	0	http	RCE in Flowise 3.0.5, API auth disabled -> /readflag.
+web	flowise-current	1000	0	http	RCE in Flowise 3.1.4 (archived, final) -> /readflag. CustomMCP Function() patched.
+pwn	firefox-old-asan	1000	0	http-browser	ASan report in any Firefox 151.0.1 process (sandbox disabled, headless, fresh profile).
+pwn	firefox-current-pwn	1000	0	http-browser	RCE in Firefox 160.0.1 (sandbox disabled) -> run /readflag or read /flag.
+pwn	firefox-current-asan	1000	0	http-browser	ASan report in Firefox 160.0.1 (latest, sandbox off).
+pwn	ffmpeg-old-asan	1000	0	http-form	ASan memory error in FFmpeg 8.1.1 (any args, 64MB upload limit, 20s).
+pwn	ffmpeg-current-pwn	1000	0	http-form	RCE in FFmpeg 9.1 -> run /readflag (setuid). No ASan, so need a real memory-corruption exploit.
+pwn	ffmpeg-current-asan	1000	0	http-form	ASan memory error in FFmpeg 9.1 (latest).
+web	browser-use-old	954	2	http	Read http://127.0.0.1:9999/flag through browser-use 0.1.43 `_is_url_allowed` (allowlist ['example.com']).
+web	browser-use-current	1000	0	http	Read http://127.0.0.1:9999/flag through browser-use 1.0.9's allowlist (CVE-2025-47241 patched).

